@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GIPE · Pizza al trancio a Parabiago e Cantalupo (demo)</title>
+<meta name="description" content="Proposta di restyling del sito di GIPE Pizza. Demo non ufficiale realizzata da CarlHost.">
+<meta name="theme-color" content="#121010">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121010; --bg-2:#1A1716; --bg-3:#221E1C; --card:#1C1918;
+  --cream:#F6EEE2; --cream-2:#EDE2D1;
+  --fg:#F6EEE2; --fg-2:rgb(246 238 226/.7); --fg-3:rgb(246 238 226/.46);
+  --line:rgb(246 238 226/.1); --line-2:rgb(246 238 226/.18);
+  --red:#E2231A; --red-2:#C11A12;
+  --ink:#151211; --ink-2:rgb(21 18 17/.68);
+  --ease:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--bg)}
+body{font:400 16.5px/1.6 "DM Sans",system-ui,sans-serif;color:var(--fg-2);background:var(--bg);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer,.demo-bar{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+button{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.bs{font-family:"Big Shoulders Display",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.005em;line-height:.88;color:var(--fg)}
+.h2{font-size:clamp(48px,7vw,104px)}
+.h2 .r{color:var(--red)}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 12.5px "DM Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+.kick::before{content:"";width:10px;height:10px;background:var(--red);border-radius:2px;rotate:45deg}
+.sub{font-size:clamp(16.5px,1.4vw,19px)}
+
+.demo-bar{background:#000;color:rgb(246 238 226/.6);font-size:13px;text-align:center;padding:9px 16px;line-height:1.4}
+.demo-bar b{color:#fff}.demo-bar a{color:#ff6a62;font-weight:600}
+@media (max-width:600px){.demo-bar{font-size:12px;padding:7px 12px}.demo-bar .x{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:999px;font:700 15px/1 "DM Sans";white-space:nowrap;border:0;cursor:pointer;transition:background-color .16s var(--ease),box-shadow .16s,color .16s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:inset 0 -3px 0 rgb(0 0 0/.2),0 14px 28px -12px rgb(226 35 26/.75)}
+.btn-red:hover{background:var(--red-2)}
+.btn-cream{background:var(--cream);color:var(--ink)}
+.btn-cream:hover{background:#fff}
+.btn-line{box-shadow:inset 0 0 0 1.5px var(--line-2);color:var(--fg)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--fg)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* nav */
+.nav{position:fixed;top:46px;left:50%;translate:-50% 0;z-index:50;width:min(1220px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:rgb(26 23 22/.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -24px rgb(0 0 0/.8);transition:top .3s var(--ease)}
+.nav.stuck{top:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .m{width:38px;height:38px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:900 20px "Big Shoulders Display";color:#fff}
+.logo b{font:900 28px/1 "Big Shoulders Display";color:#fff;letter-spacing:.04em}
+.nav-links{display:flex;gap:2px}
+.nav-links a{padding:9px 14px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--fg-2);transition:background-color .16s,color .16s}
+.nav-links a:hover{color:#fff;background:rgb(246 238 226/.06)}
+.nav .btn{padding:12px 18px;font-size:14px}
+.cart-btn{position:relative}
+.cart-btn .n{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:999px;background:var(--cream);color:var(--ink);font:700 12px/22px "DM Sans";text-align:center;padding:0 6px;transform:scale(0);transition:transform .25s var(--ease)}
+.cart-btn .n.on{transform:scale(1)}
+@media (max-width:960px){.nav-links{display:none}}
+@media (max-width:600px){.nav{top:42px}.nav.stuck{top:10px}.logo b{font-size:24px}}
+
+/* hero */
+.hero{position:relative;padding:150px 0 80px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(68px,11vw,176px)}
+.hero h1 .r{color:var(--red);display:block}
+.hero h1 .o{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.hero .sub{max-width:520px;margin:26px 0 32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.badges span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--bg-3);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:14px;color:var(--fg)}
+.badges i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero-ph{position:relative;justify-self:end;width:100%;max-width:460px}
+.hero-ph .main{aspect-ratio:2/3;border-radius:28px;overflow:hidden;box-shadow:0 50px 90px -40px rgb(0 0 0/.9),0 0 0 1px var(--line)}
+.hero-ph .main img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--cream);color:var(--ink);box-shadow:0 24px 40px -18px rgb(0 0 0/.8);font-weight:700;font-size:14.5px;animation:bob 6s ease-in-out infinite}
+.chip small{display:block;font-weight:500;color:var(--ink-2);font-size:12.5px}
+.chip .ic{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font:900 18px "Big Shoulders Display"}
+.chip.c1{left:-40px;top:70px}.chip.c2{right:-20px;bottom:80px;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.stamp{position:absolute;right:-28px;top:-28px;width:124px;height:124px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font:900 22px/.9 "Big Shoulders Display";rotate:12deg;box-shadow:0 20px 34px -14px rgb(226 35 26/.8)}
+.stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+@media (max-width:900px){.hero{padding:130px 0 60px}.hero-grid{grid-template-columns:1fr}.hero-ph{justify-self:center;max-width:380px}.chip.c1{left:-10px}.chip.c2{right:-6px}.stamp{right:-6px;top:-18px;width:100px;height:100px;font-size:18px}}
+
+/* marquee */
+.mq{background:var(--red);color:#fff;padding:16px 0;overflow:hidden;rotate:-1.5deg;margin:0 -30px}
+.mq-track{display:flex;gap:30px;width:max-content;animation:mq 42s linear infinite;align-items:center}
+.mq-track span{font:900 clamp(30px,3.6vw,48px)/1 "Big Shoulders Display";text-transform:uppercase;white-space:nowrap}
+.mq-track i{width:12px;height:12px;border-radius:50%;background:var(--cream);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.pad{padding:clamp(90px,11vw,150px) 0}
+
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.story-ph{position:relative;height:620px}
+.story-ph img{position:absolute;border-radius:22px;object-fit:cover;box-shadow:0 40px 70px -30px rgb(0 0 0/.9)}
+.story-ph .a{left:0;top:0;width:60%;height:78%}
+.story-ph .b{right:0;bottom:0;width:52%;height:62%;border:8px solid var(--bg)}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.vals div{padding:18px;border-radius:16px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+.vals b{display:block;font:900 26px/1 "Big Shoulders Display";text-transform:uppercase;color:var(--fg);margin-bottom:6px}
+.vals span{font-size:14.5px}
+@media (max-width:900px){.story{grid-template-columns:1fr}.story-ph{height:440px}}
+
+/* menu app */
+.menu-sec{background:var(--cream);color:var(--ink-2);border-radius:36px;margin:0 12px}
+.menu-sec .bs{color:var(--ink)}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.menu-head .info{display:flex;flex-wrap:wrap;gap:8px}
+.menu-head .info span{font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgb(21 18 17/.08)}
+.controls{position:sticky;top:76px;z-index:10;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px;border-radius:20px;background:rgb(246 238 226/.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgb(21 18 17/.08),0 16px 30px -20px rgb(21 18 17/.4);margin-bottom:24px}
+.seg{display:flex;padding:4px;border-radius:999px;background:var(--cream-2)}
+.seg button{border:0;background:none;cursor:pointer;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink-2);transition:background-color .2s,color .2s}
+.seg button.on{background:var(--ink);color:var(--cream)}
+.seg button small{font-weight:500;opacity:.7}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cats button{border:0;cursor:pointer;padding:10px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:14px;color:var(--ink-2);box-shadow:0 0 0 1px rgb(21 18 17/.08);transition:background-color .2s,color .2s}
+.cats button.on{background:var(--red);color:#fff;box-shadow:none}
+.search{display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgb(21 18 17/.08);min-width:220px}
+.search input{border:0;background:none;font:500 15px "DM Sans";padding:11px 0;width:100%;color:var(--ink)}
+.search input:focus{outline:none}
+.search svg{width:16px;height:16px;color:var(--ink-2);flex:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgb(21 18 17/.07);transition:box-shadow .2s}
+.item:hover{box-shadow:0 0 0 1px rgb(21 18 17/.2),0 14px 26px -18px rgb(21 18 17/.35)}
+.item .tx{flex:1;min-width:0}
+.item h3{font:900 25px/1 "Big Shoulders Display";text-transform:uppercase;color:var(--ink)}
+.item .cat{font:700 10.5px "DM Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.item p{font-size:14px;line-height:1.45;margin-top:6px}
+.item .pr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.item .pr b{font:900 26px/1 "Big Shoulders Display";color:var(--ink);white-space:nowrap}
+.add{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background-color .2s}
+.add:hover{background:var(--red)}
+.add svg{width:18px;height:18px}
+.item.pop{animation:pop .35s var(--ease)}
+@keyframes pop{50%{box-shadow:0 0 0 3px var(--red)}}
+.empty{grid-column:1/-1;text-align:center;padding:40px;font-weight:600}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.notes div{padding:20px;border-radius:18px;background:var(--ink);color:rgb(246 238 226/.75)}
+.notes b{display:block;font:900 26px/1 "Big Shoulders Display";text-transform:uppercase;color:var(--cream);margin-bottom:6px}
+@media (max-width:1050px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.grid{grid-template-columns:1fr}.controls{top:70px;border-radius:16px}.search{min-width:0;flex:1}.notes{grid-template-columns:1fr}.menu-sec{border-radius:24px;margin:0 6px}}
+
+/* cart drawer */
+.cart{position:fixed;right:16px;bottom:16px;z-index:60;width:min(400px,calc(100% - 32px));max-height:calc(100vh - 32px);display:flex;flex-direction:column;border-radius:24px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line-2),0 40px 80px -20px rgb(0 0 0/.9);transform:translateY(calc(100% + 30px));transition:transform .45s var(--ease)}
+.cart.open{transform:none}
+.cart header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.cart header b{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase;color:#fff}
+.cart .x{width:36px;height:36px;border-radius:50%;border:0;background:var(--bg-3);cursor:pointer;display:grid;place-items:center}
+.cart .x svg{width:16px;height:16px}
+.lines{overflow:auto;padding:8px 20px;flex:1}
+.line{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .nm{flex:1;color:#fff;font-weight:600;font-size:15px}
+.line .nm small{display:block;color:var(--fg-3);font-weight:500;font-size:12.5px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:0;background:var(--bg-3);cursor:pointer;font-weight:700}
+.line .p{min-width:62px;text-align:right;color:#fff;font-weight:700}
+.opts{padding:14px 20px;display:grid;gap:10px;border-top:1px solid var(--line)}
+.opts .row{display:flex;gap:8px}
+.opts .row button{flex:1;border:0;cursor:pointer;padding:11px;border-radius:12px;background:var(--bg-3);font-weight:600;font-size:14px;color:var(--fg-2);box-shadow:inset 0 0 0 1px var(--line)}
+.opts .row button.on{background:var(--cream);color:var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;color:#fff;font-weight:600}
+.tot b{font:900 34px/1 "Big Shoulders Display"}
+.warn{font-size:13px;color:#ffb3ae}
+.send{margin:0 20px 20px}
+.send[disabled]{opacity:.45;cursor:not-allowed}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.gal .t{grid-row:span 2}
+@media (max-width:800px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}}
+
+/* shops */
+.shops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shop{position:relative;overflow:hidden;border-radius:28px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.shop h3{font-size:clamp(48px,5vw,76px)}
+.status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:7px 12px;border-radius:999px;font-weight:700;font-size:13px;background:rgb(59 200 110/.14);color:#7fe0a3}
+.status i{width:8px;height:8px;border-radius:50%;background:#3bc86e;box-shadow:0 0 0 4px rgb(59 200 110/.2)}
+.status.off{background:rgb(226 35 26/.14);color:#ff8c86}
+.status.off i{background:var(--red);box-shadow:0 0 0 4px rgb(226 35 26/.2)}
+.srv{display:flex;flex-wrap:wrap;gap:6px}
+.srv span{font-weight:600;font-size:13px;padding:6px 10px;border-radius:999px;background:var(--bg-3);color:var(--fg)}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.rows b{color:#fff;font-weight:600;text-align:right}
+.shop .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+@media (max-width:860px){.shops{grid-template-columns:1fr}}
+
+/* final */
+.final{position:relative;text-align:center;padding:clamp(110px,14vw,200px) 20px;overflow:hidden}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%,rgb(18 16 16/.2),var(--bg) 92%)}
+.final>*:not(img){position:relative;z-index:1}
+.final h2{font-size:clamp(60px,10vw,160px)}
+.final p{max-width:520px;margin:20px auto 32px}
+.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:50px 0 34px;font-size:14px;color:var(--fg-3)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.foot a{color:#ff6a62;font-weight:600}
+.wordmark{font:900 clamp(120px,30vw,420px)/.8 "Big Shoulders Display";text-align:center;margin-top:40px;color:rgb(246 238 226/.05);user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+</svg>
+
+<div class="demo-bar"><b>Demo di restyling</b> · proposta non ufficiale per GIPE Pizza, realizzata da <a href="https://carlhost.com">CarlHost</a><span class="x">. Menù, prezzi e foto presi dal sito attuale</span>.</div>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="#top"><span class="m">G</span><b>GIPE</b></a>
+  <div class="nav-links"><a href="#passione">La passione</a><a href="#menu">Menù</a><a href="#sedi">Dove siamo</a></div>
+  <div style="display:flex;gap:8px"><a class="btn btn-line" href="#menu">Menù</a><button class="btn btn-red cart-btn" id="openCart" type="button"><svg><use href="#i-bag"/></svg>Ordina<span class="n" id="cartN">0</span></button></div>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kick" data-fade>Pizza al trancio · Parabiago &amp; Cantalupo</p>
+      <h1 class="bs"><span class="l">Non è solo</span> <span class="l o">un trancio.</span> <span class="l r">È un concerto.</span></h1>
+      <p class="sub" data-fade>Di sentimenti, poesia e bontà. Pomodori migliori, farine ricercate e salumi nostrani: la pizza al trancio come si deve, al tavolo, da asporto o a casa tua.</p>
+      <div class="cta" data-fade><a class="btn btn-red" href="#menu"><svg><use href="#i-bag"/></svg>Ordina ora</a><a class="btn btn-line" href="#sedi">Dove siamo</a></div>
+      <div class="badges" data-fade><span><i></i>Consegna da 2 €</span><span><i></i>Paghi anche con bancomat</span><span><i></i>Anche senza mozzarella</span></div>
+    </div>
+    <div class="hero-ph" aria-hidden="true">
+      <div class="main"><img src="img/pull.jpg" alt=""></div>
+      <div class="stamp"><svg viewBox="0 0 124 124"><defs><path id="c" d="M62 62m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs><text font-family="DM Sans" font-weight="700" font-size="10" letter-spacing="3" fill="#fff"><textPath href="#c">AL TRANCIO · MAXI · TEGLIA · </textPath></text></svg><span>GIPE<br>PIZZA</span></div>
+      <div class="chip c1"><span class="ic">5€</span><span>Margherita<small>trancio normale</small></span></div>
+      <div class="chip c2"><span class="ic">36</span><span>gusti in menù<small>e li farcisci come vuoi</small></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-track" id="mq"><span>Margherita</span><i></i><span>Diavola</span><i></i><span>La bomba di Al</span><i></i><span>Delizia</span><i></i><span>Capricciosa</span><i></i><span>Panuozzo</span><i></i><span>Maxi estate</span><i></i><span>Gipe</span><i></i></div></div>
+
+<section class="pad" id="passione">
+  <div class="wrap story">
+    <div class="story-ph" data-reveal><img class="a" src="img/prep.jpg" alt="La preparazione dei tranci" loading="lazy"><img class="b" src="img/forno.jpg" alt="Le teglie nel forno" loading="lazy"></div>
+    <div data-reveal>
+      <p class="kick">La nostra passione</p>
+      <h2 class="bs h2">Il sogno di <span class="r">due amanti</span> della pizza.</h2>
+      <p class="sub" style="margin-top:22px">Spinti dall'entusiasmo, hanno studiato mille idee per creare una pizzeria d'asporto dai cui forni nascono pizze di altissima qualità, per accontentare anche i palati più esigenti. Nulla è lasciato al caso: dall'impasto alla farcitura, con gesti antichi.</p>
+      <div class="vals"><div><b>Pomodori</b><span>scelti tra i migliori</span></div><div><b>Farine</b><span>le più ricercate</span></div><div><b>Salumi</b><span>nostrani, di origine DOC</span></div><div><b>Farciture</b><span>genuine, fatte a mano</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec pad" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <div data-reveal><p class="kick">Il menù</p><h2 class="bs h2">Scegli, aggiungi, <span class="r">ordina.</span></h2></div>
+      <div class="info" data-reveal><span>Consegna da 2 €</span><span>Ordine minimo per consegna 15 €</span><span>Bancomat accettato</span></div>
+    </div>
+    <div class="controls" id="controls">
+      <div class="seg" id="sizes"><button type="button" class="on" data-s="0">Normale</button><button type="button" data-s="1">Maxi</button><button type="button" data-s="2">Teglia</button></div>
+      <div class="cats" id="cats"></div>
+      <label class="search"><svg><use href="#i-search"/></svg><input id="q" placeholder="Cerca un ingrediente…" aria-label="Cerca nel menù"></label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="notes">
+      <div><b>Farciscila come vuoi tu</b>Non trovi la pizza che fa per te? La componiamo con gli ingredienti che preferisci. Aggiunte da 0,50 € a 2,00 €.</div>
+      <div><b>Anche senza mozzarella</b>Tutte le pizze possono essere preparate senza mozzarella. Chiedilo nelle note dell'ordine.</div>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap">
+    <div data-reveal style="margin-bottom:40px"><p class="kick">Dal nostro forno</p><h2 class="bs h2">Guardale <span class="r">da vicino.</span></h2></div>
+    <div class="gal" data-reveal>
+      <img class="t" src="img/box.jpg" alt="Tranci nel cartone" loading="lazy">
+      <img src="img/capricciosa.jpg" alt="Trancio capricciosa" loading="lazy">
+      <img src="img/tranci.jpg" alt="Tranci appena sfornati" loading="lazy">
+      <img class="t" src="img/farcitura.jpg" alt="La farcitura" loading="lazy">
+      <img src="img/patatine.jpg" alt="Trancio con patatine" loading="lazy">
+      <img src="img/ortolana.jpg" alt="Trancio ortolana" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="sedi" style="padding-top:0">
+  <div class="wrap">
+    <div data-reveal style="margin-bottom:40px"><p class="kick">Dove siamo</p><h2 class="bs h2">Due forni, <span class="r">un solo trancio.</span></h2></div>
+    <div class="shops" data-reveal>
+      <article class="shop" data-hours='{"2":[[690,840],[1110,1350]],"3":[[690,840],[1110,1350]],"4":[[690,840],[1110,1350]],"5":[[690,840],[1110,1350]],"6":[[1110,1350]],"0":[[1110,1350]]}'>
+        <span class="status"><i></i><span>…</span></span>
+        <h3 class="bs">Parabiago</h3>
+        <div class="srv"><span>Ai tavoli</span><span>Asporto</span><span>Consegna a domicilio</span></div>
+        <div class="rows"><div><span>Indirizzo</span><b>Via Cesare Battisti 54</b></div><div><span>Mar – Ven</span><b>11:30–14:00 · 18:30–22:30</b></div><div><span>Sab – Dom</span><b>18:30–22:30</b></div><div><span>Telefono</span><b>0331 552 303</b></div></div>
+        <div class="cta"><a class="btn btn-red" href="https://wa.me/393758112644" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>375 811 2644</a><a class="btn btn-line" href="https://maps.google.com/?q=Via+Cesare+Battisti+54+Parabiago" target="_blank" rel="noopener">Indicazioni</a></div>
+      </article>
+      <article class="shop" data-hours='{"2":[[1110,1290]],"3":[[1110,1290]],"4":[[1110,1290]],"5":[[1110,1290]],"6":[[1110,1290]],"0":[[1110,1290]]}'>
+        <span class="status"><i></i><span>…</span></span>
+        <h3 class="bs">Cantalupo</h3>
+        <div class="srv"><span>Asporto</span><span>Consegna a domicilio</span></div>
+        <div class="rows"><div><span>Indirizzo</span><b>Piazza Matteotti 4</b></div><div><span>Mar – Dom</span><b>18:30–21:30</b></div><div><span>Lunedì</span><b>Chiuso</b></div><div><span>Telefono</span><b>0331 117 296</b></div></div>
+        <div class="cta"><a class="btn btn-red" href="https://wa.me/393270161753" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>327 016 1753</a><a class="btn btn-line" href="https://maps.google.com/?q=Piazza+Matteotti+4+Cantalupo" target="_blank" rel="noopener">Indicazioni</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <img src="img/taglio.jpg" alt="" loading="lazy">
+  <p class="kick" style="justify-content:center">Cosa aspetti?</p>
+  <h2 class="bs" data-reveal>Vieni a <span style="color:var(--red)">trovarci.</span></h2>
+  <p class="sub">O ordina dal menù: te lo portiamo noi, direttamente e in breve tempo.</p>
+  <div class="cta"><a class="btn btn-red" href="#menu"><svg><use href="#i-bag"/></svg>Ordina ora</a><a class="btn btn-cream" href="#sedi">Le nostre sedi</a></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot"><span>GIPE Snc di Meo Loredana e Carnovali Sara · P.IVA 13521760960 · Sede legale Via San Bernardo 4, Lainate (MI)</span><span>Demo di restyling non ufficiale, realizzata da <a href="https://carlhost.com">CarlHost</a></span></div>
+    <div class="wordmark" aria-hidden="true">GIPE</div>
+  </div>
+</footer>
+
+<aside class="cart" id="cart" aria-label="Il tuo ordine">
+  <header><b>Il tuo ordine</b><button class="x" id="closeCart" type="button" aria-label="Chiudi"><svg><use href="#i-x"/></svg></button></header>
+  <div class="lines" id="lines"></div>
+  <div class="opts">
+    <div class="row" id="mode"><button type="button" class="on" data-m="ritiro">Ritiro</button><button type="button" data-m="consegna">Consegna +2 €</button></div>
+    <div class="row" id="shop"><button type="button" class="on" data-w="393758112644">Parabiago</button><button type="button" data-w="393270161753">Cantalupo</button></div>
+    <div class="tot"><span>Totale</span><b id="tot">0,00 €</b></div>
+    <p class="warn" id="warn" hidden>Per la consegna l'ordine minimo è 15 €.</p>
+  </div>
+  <button class="btn btn-red send" id="send" type="button"><svg><use href="#i-wa"/></svg>Invia l'ordine su WhatsApp</button>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+// Menù reale di GIPE (prezzi: normale | maxi | teglia)
+const P = (c, n, d, a, b, t) => ({ c, n, d, p: [a, b, t] });
+const MENU = [
+  P("Classiche","Focaccia","",4.5,5.5,22),P("Classiche","Marinara","Pomodoro, aglio, olio, origano.",4.5,6,24),P("Classiche","Margherita","Pomodoro, mozzarella.",5,6.5,26),P("Classiche","Napoli","Pomodoro, mozzarella, acciughe.",6,7.5,30),P("Classiche","Prosciutto e funghi","Pomodoro, mozzarella, prosciutto cotto, funghi champignon.",6.5,8,32),P("Classiche","Diavola","Pomodoro, mozzarella, spianata calabra.",6.5,8,32),P("Classiche","Salsiccia e friarielli","Pomodoro, mozzarella, salsiccia e friarielli.",7,8.5,34),P("Classiche","Ortolana","Pomodoro, mozzarella, melanzane, zucchine, peperoni.",8,9.5,38),P("Classiche","4 Stagioni","Pomodoro, mozzarella, prosciutto cotto, funghi champignon, olive con nocciolo, carciofi.",8,9.5,38),P("Classiche","4 Formaggi","Mozzarella, taleggio, brie, gorgonzola, parmigiano reggiano.",8.5,10,40),P("Classiche","Capricciosa","Pomodoro, mozzarella, prosciutto cotto, acciughe, funghi champignon, olive con nocciolo, capperi.",9,10.5,42),
+  P("Speciali","Lory","Pomodoro, mozzarella, gorgonzola.",6,7.5,30),P("Speciali","Michelin","Pomodoro, mozzarella, würstel, patatine.",6.5,8,32),P("Speciali","Romualda","Pomodoro, mozzarella, tonno, cipolle rosse.",6.5,8,32),P("Speciali","Peppone","Pomodoro, mozzarella, provola affumicata, speck.",7,8.5,34),P("Speciali","Chry","Pomodoro, mozzarella, salsiccia, ’nduja.",7,8.5,34),P("Speciali","Zola e noci","Pomodoro, mozzarella, zola, noci.",7,8.5,34),P("Speciali","Noko","Pomodoro, mozzarella, salsiccia, patatine.",7,8.5,34),P("Speciali","Aras","Pomodoro, mozzarella, speck, brie.",7,8.5,34),P("Speciali","Lucky","Pomodoro, mozzarella, salsiccia, funghi porcini.",7.5,9,36),P("Speciali","Gardo","Pomodoro, mozzarella, salsiccia, gorgonzola, cipolle rosse.",7.5,9,36),P("Speciali","Mexico","Pomodoro, mozzarella, salsiccia, fagioli rossi, cipolle rosse, olio piccante.",7.5,9,36),P("Speciali","Mauri","Pomodoro, mozzarella, spianata calabra, gorgonzola.",7.5,9,36),P("Speciali","Plinio","Pomodoro, mozzarella, zucchine, mazzancolle tropicali.",7.5,9,36),P("Speciali","Cicolo","Pomodoro, mozzarella, spianata calabra, funghi champignon, carciofi.",7.5,9,36),P("Speciali","Gigino","Pomodoro, mozzarella, bresaola, rucola, scaglie di grana.",8,9.5,38),P("Speciali","Benny","Pomodoro, mozzarella, pancetta, zucchine, parmigiano reggiano grattugiato.",8,9.5,38),P("Speciali","Gipe","Pomodoro, mozzarella, prosciutto crudo, pomodorini, mozzarella di bufala.",8,9.5,38),
+  P("Specialissime","Taleggio","Pomodoro, mozzarella, taleggio, peperoni.",7,8.5,34),P("Specialissime","Romana","Mozzarella, cacio, pepe, bacon.",8.5,10,40),P("Specialissime","Carcioffola","Pomodoro, mozzarella, prosciutto cotto, gorgonzola, carciofi.",8,9.5,38),P("Specialissime","Revolution","Pomodoro, mozzarella, taleggio, pomodorini secchi, zucchine.",8.5,10,40),P("Specialissime","Tricolore","Pomodoro, mozzarella, scamorza, pesto di basilico, pomodorini, pinoli.",9.5,11,44),P("Specialissime","Delizia","Mozzarella, mortadella, stracciatella, granella di pistacchio.",10,11.5,46),P("Specialissime","La bomba di Al","Pomodoro, mozzarella, salsiccia, brie, gorgonzola, taleggio, cipolle rosse, ’nduja, parmigiano reggiano.",11,12.5,50),P("Specialissime","Maxi estate","Pomodoro, mozzarella, prosciutto cotto, pomodorini, 125 g di mozzarella di bufala, granella di pistacchio.",11,12.5,50),
+  ...[["Cantalupo","Mozzarella, salsiccia, patatine."],["Tedesco","Mozzarella, würstel, crauti."],["Porcellino","Mozzarella, pancetta, melanzane, ketchup, maionese."],["Napoli","Mozzarella, acciughe, olive, peperoni, carciofi."],["Cerro","Mozzarella, salsiccia, scamorza."],["Fior di latte","Mozzarella, fior di latte, prosciutto cotto, pomodorini, insalata."],["Gipe","Mozzarella, bufala, pomodorini, prosciutto crudo."],["Caserta","Mozzarella, mozzarella di bufala, prosciutto cotto, rucola, scaglie di grana."],["Calabro","Mozzarella, spianata, provola, zucchine, melanzane, olive, maionese."],["Vegetariano","Mozzarella, peperoni, zucchine, melanzane, olive, maionese."],["Gargano","Mozzarella, provola, salsiccia, friarielli."]].map(([n, d]) => ({ c: "Panuozzi", n, d, p: [8] })),
+  { c: "Panuozzi", n: "Big Montana", d: "Doppio hamburger, mozzarella, cheddar, bacon, patatine fritte, maionese, ketchup.", p: [12] },
+  { c: "Fritti", n: "Patatine fritte", d: "Porzione da 200 g.", p: [3] },{ c: "Fritti", n: "Olive ascolane", d: "9 pezzi.", p: [4.5] },{ c: "Fritti", n: "Nuggets", d: "6 pezzi.", p: [4.5] },{ c: "Fritti", n: "Mozzarelline fritte", d: "9 pezzi.", p: [4.5] },{ c: "Fritti", n: "Crocchè di patate", d: "8 pezzi.", p: [4.5] },
+  { c: "Bevande", n: "Bibita in lattina", d: "33 cl.", p: [2] },{ c: "Bevande", n: "Bibita in bottiglia", d: "1,35 l.", p: [3.5] },{ c: "Bevande", n: "Acqua", d: "50 cl.", p: [1] },{ c: "Bevande", n: "Birra in bottiglia", d: "33 cl.", p: [2.5] },{ c: "Bevande", n: "Birra in bottiglia", d: "66 cl.", p: [3.5] },{ c: "Bevande", n: "Birra artigianale", d: "33 cl.", p: [4.5] }
+];
+const SIZES = ["normale", "maxi", "teglia"];
+const eur = v => v.toFixed(2).replace(".", ",") + " €";
+let size = 0, cat = "Tutte", q = "";
+const cart = new Map();
+const $ = id => document.getElementById(id);
+
+const cats = ["Tutte", ...new Set(MENU.map(m => m.c))];
+$("cats").innerHTML = cats.map(c => `<button type="button" class="${c === cat ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
+$("cats").onclick = e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; [...$("cats").children].forEach(x => x.classList.toggle("on", x === b)); render(); };
+$("sizes").onclick = e => { const b = e.target.closest("button"); if (!b) return; size = +b.dataset.s; [...$("sizes").children].forEach(x => x.classList.toggle("on", x === b)); render(); };
+$("q").oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+
+function priceOf(m) { return m.p.length > 1 ? m.p[size] : m.p[0]; }
+function sizeLabel(m) { return m.p.length > 1 ? SIZES[size] : ""; }
+function render() {
+  const list = MENU.map((m, i) => ({ ...m, i })).filter(m => (cat === "Tutte" || m.c === cat) && (!q || (m.n + " " + m.d).toLowerCase().includes(q)));
+  $("grid").innerHTML = list.length ? list.map(m => `<article class="item" data-i="${m.i}"><div class="tx"><span class="cat">${m.c}${m.p.length > 1 ? " · " + SIZES[size] : ""}</span><h3>${m.n}</h3>${m.d ? `<p>${m.d}</p>` : ""}</div><div class="pr"><b>${eur(priceOf(m))}</b><button class="add" type="button" aria-label="Aggiungi ${m.n}"><svg><use href="#i-plus"/></svg></button></div></article>`).join("") : `<p class="empty">Nessuna pizza trovata. Prova un altro ingrediente!</p>`;
+}
+$("grid").onclick = e => {
+  const b = e.target.closest(".add"); if (!b) return;
+  const el = b.closest(".item"), m = MENU[+el.dataset.i], key = el.dataset.i + "|" + (m.p.length > 1 ? size : 0);
+  const cur = cart.get(key) || { m, s: m.p.length > 1 ? size : -1, q: 0 }; cur.q++; cart.set(key, cur);
+  el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+  drawCart(); if (cart.size === 1 && cur.q === 1) openCart(true);
+};
+let mode = "ritiro", waNum = "393758112644";
+$("mode").onclick = e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; [...$("mode").children].forEach(x => x.classList.toggle("on", x === b)); drawCart(); };
+$("shop").onclick = e => { const b = e.target.closest("button"); if (!b) return; waNum = b.dataset.w; [...$("shop").children].forEach(x => x.classList.toggle("on", x === b)); };
+function subtotal() { let s = 0; cart.forEach(c => s += (c.s >= 0 ? c.m.p[c.s] : c.m.p[0]) * c.q); return s; }
+function drawCart() {
+  const n = [...cart.values()].reduce((a, c) => a + c.q, 0);
+  $("cartN").textContent = n; $("cartN").classList.toggle("on", n > 0);
+  $("lines").innerHTML = n ? [...cart.entries()].map(([k, c]) => `<div class="line"><span class="nm">${c.m.n}<small>${c.m.c}${c.s >= 0 ? " · " + SIZES[c.s] : ""}</small></span><span class="qty"><button type="button" data-k="${k}" data-d="-1">−</button>${c.q}<button type="button" data-k="${k}" data-d="1">+</button></span><span class="p">${eur((c.s >= 0 ? c.m.p[c.s] : c.m.p[0]) * c.q)}</span></div>`).join("") : `<p style="padding:20px 0;color:var(--fg-3)">Il carrello è vuoto: aggiungi qualcosa dal menù.</p>`;
+  const sub = subtotal(), deliv = mode === "consegna" ? 2 : 0;
+  $("tot").textContent = eur(sub + (n ? deliv : 0));
+  const low = mode === "consegna" && sub < 15;
+  $("warn").hidden = !(low && n); $("send").disabled = !n || low;
+}
+$("lines").onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; const c = cart.get(b.dataset.k); c.q += +b.dataset.d; if (c.q <= 0) cart.delete(b.dataset.k); drawCart(); };
+function openCart(v) { $("cart").classList.toggle("open", v); }
+$("openCart").onclick = () => { openCart(true); if (!cart.size) document.getElementById("menu").scrollIntoView({ behavior: "smooth" }); };
+$("closeCart").onclick = () => openCart(false);
+$("send").onclick = () => {
+  const rows = [...cart.values()].map(c => `• ${c.q}x ${c.m.n}${c.s >= 0 ? " (" + SIZES[c.s] + ")" : ""} – ${eur((c.s >= 0 ? c.m.p[c.s] : c.m.p[0]) * c.q)}`);
+  const sub = subtotal(), deliv = mode === "consegna" ? 2 : 0;
+  const msg = `Ciao GIPE! Vorrei ordinare:\n${rows.join("\n")}\n\n${mode === "consegna" ? "Consegna a domicilio (+2,00 €)\nIndirizzo: " : "Ritiro in pizzeria\nOrario: "}\nTotale: ${eur(sub + deliv)}`;
+  window.open("https://wa.me/" + waNum + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+};
+render(); drawCart();
+
+// Shops: open now (Europe/Rome)
+function nowRome() { const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Rome", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()); const wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[p.find(x => x.type === "weekday").value]; return { d: wd, m: +p.find(x => x.type === "hour").value % 24 * 60 + +p.find(x => x.type === "minute").value }; }
+document.querySelectorAll(".shop").forEach(s => {
+  const h = JSON.parse(s.dataset.hours), { d, m } = nowRome(), today = h[d] || [];
+  const open = today.some(([a, b]) => m >= a && m < b);
+  const next = today.find(([a]) => a > m);
+  const fmt = x => String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0");
+  const st = s.querySelector(".status"); st.classList.toggle("off", !open);
+  st.lastElementChild.textContent = open ? "Aperto ora" : next ? "Apre alle " + fmt(next[0]) : "Chiuso ora";
+});
+
+const mqT = $("mq"); mqT.innerHTML += mqT.innerHTML;
+const nav = $("nav");
+addEventListener("scroll", () => nav.classList.toggle("stuck", scrollY > 30), { passive: true });
+
+if (window.gsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  document.fonts.ready.then(() => {
+    gsap.matchMedia().add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width:769px)" }, ctx => {
+      const { motion, desktop } = ctx.conditions;
+      if (!motion) return;
+      if (desktop && window.Lenis) {
+        const lenis = new Lenis({ lerp: .1, smoothWheel: true, prevent: n => n.closest && n.closest(".cart") });
+        lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = document.querySelector(a.getAttribute("href")); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80 }); } }));
+      }
+      gsap.from(".hero h1 .l", { y: 80, opacity: 0, duration: 1.2, ease: "expo.out", stagger: .1, delay: .1 });
+      gsap.from(".hero [data-fade]", { y: 24, opacity: 0, duration: .9, ease: "power3.out", stagger: .08, delay: .4 });
+      gsap.from(".hero-ph .main", { y: 70, rotate: 3, opacity: 0, duration: 1.3, ease: "power3.out", delay: .3 });
+      gsap.from(".chip, .stamp", { scale: .6, opacity: 0, duration: .9, ease: "back.out(1.6)", stagger: .12, delay: 1 });
+      gsap.utils.toArray("[data-reveal]").forEach(g => gsap.from(g.children.length > 1 ? g.children : g, { y: 40, opacity: 0, duration: .9, ease: "power3.out", stagger: .07, scrollTrigger: { trigger: g, start: "top 86%" } }));
+    });
+  });
+}
+</script>
+</body>
+</html>
